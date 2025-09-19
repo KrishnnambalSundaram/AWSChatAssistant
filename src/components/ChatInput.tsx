@@ -35,13 +35,13 @@ export const ChatInput = ({ onSendMessage, disabled = false }: ChatInputProps) =
     <div className="border-t border-glass-border bg-glass/50 backdrop-blur-xl">
       <div className="container mx-auto px-4 py-4">
         <div className="glass-intense rounded-2xl p-3 flex items-end gap-3">
-          <Button
+          {/* <Button
             variant="ghost"
             size="icon"
             className="shrink-0 w-10 h-10 rounded-xl hover:bg-muted/50 transition-smooth"
           >
             <Paperclip className="h-5 w-5 text-muted-foreground" />
-          </Button>
+          </Button> */}
           
           <div className="flex-1 relative">
             <Textarea
@@ -60,7 +60,7 @@ export const ChatInput = ({ onSendMessage, disabled = false }: ChatInputProps) =
           </div>
           
           <div className="flex gap-2 shrink-0">
-            <Button
+            {/* <Button
               variant="ghost"
               size="icon"
               onClick={toggleRecording}
@@ -75,7 +75,7 @@ export const ChatInput = ({ onSendMessage, disabled = false }: ChatInputProps) =
                 "h-5 w-5",
                 isRecording ? "text-destructive-foreground" : "text-muted-foreground"
               )} />
-            </Button>
+            </Button> */}
             
             <Button
               onClick={handleSend}

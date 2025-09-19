@@ -40,18 +40,57 @@ export const ChatInterface = () => {
     setMessages(prev => [...prev, userMessage]);
     setIsLoading(true);
 
-    // Simulate AI response
-    setTimeout(() => {
-      const aiResponse: Message = {
+    try {
+      const response = await fetch('https://nywc6vactb.execute-api.ap-south-1.amazonaws.com/dev/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: content })
+      });
+      console.log("the api response", response);
+
+      if (!response.ok) {
+        const errorText = await response.text(); // optional: log raw error
+        console.error('Server error:', errorText);
+        throw new Error('Server responded with error');
+      }
+
+      const data = await response.json();
+       const aiResponse: Message = {
         id: (Date.now() + 1).toString(),
-        content: "I understand your question. Let me help you with that. This is a demo response to show how the chat interface works with beautiful animations and glassmorphism effects.",
+        content: data.response,
         isUser: false,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
-      
+
       setMessages(prev => [...prev, aiResponse]);
       setIsLoading(false);
-    }, 1500);
+
+    } catch (error) {
+      const aiResponse: Message = {
+        id: (Date.now() + 1).toString(),
+        content: "Oops! Something went wrong. Please try again later.",
+        isUser: false,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      setMessages(prev => [...prev, aiResponse]);
+      setIsLoading(false);
+    }
+
+
+
+    // Simulate AI response
+    // setTimeout(() => {
+    //   const aiResponse: Message = {
+    //     id: (Date.now() + 1).toString(),
+    //     content: "I understand your question. Let me help you with that. This is a demo response to show how the chat interface works with beautiful animations and glassmorphism effects.",
+    //     isUser: false,
+    //     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    //   };
+
+    //   setMessages(prev => [...prev, aiResponse]);
+    //   setIsLoading(false);
+    // }, 1500);
   };
 
   return (
@@ -67,7 +106,7 @@ export const ChatInterface = () => {
               timestamp={message.timestamp}
             />
           ))}
-          
+
           {isLoading && (
             <MessageBubble
               message=""
@@ -75,13 +114,13 @@ export const ChatInterface = () => {
               isLoading={true}
             />
           )}
-          
+
           <div ref={messagesEndRef} />
         </div>
       </div>
 
       {/* Input Area */}
-      <ChatInput 
+      <ChatInput
         onSendMessage={handleSendMessage}
         disabled={isLoading}
       />
